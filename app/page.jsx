@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Impeller from '@/components/Impeller.jsx';
+import Assembly from '@/components/Assembly';
 import BookCallCTA, { BookingLink, Experience } from '@/components/BookCallCTA';
 
 const stages = [
@@ -49,7 +49,7 @@ export default function HomePage() {
                     </a>
                   </div>
                 </div>
-                <Impeller />
+                <Assembly part="impeller" />
               </div>
             </div>
           </section>

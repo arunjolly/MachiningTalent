@@ -2,7 +2,23 @@
 
 import { useEffect, useRef } from 'react';
 
-export default function Impeller() {
+const models = {
+  impeller: {
+    load: () => import('./turbine'),
+    label: 'Machined turbine impeller with alternating full and splitter blades',
+    caption: 'Turbine impeller',
+    number: '01',
+  },
+  gearbox: {
+    load: () => import('./gearbox'),
+    label: 'Cutaway planetary gearbox with three planet gears around a central sun gear',
+    caption: 'Planetary gearbox',
+    number: '02',
+  },
+};
+
+export default function Assembly({ part }) {
+  const model = models[part];
   const ref = useRef(null);
 
   useEffect(() => {
@@ -16,9 +32,9 @@ export default function Impeller() {
       dispose = undefined;
       if (motion.matches) return;
       try {
-        const { mountImpeller } = await import('./turbine');
+        const { mount } = await model.load();
         if (!cancelled && !motion.matches && !dispose) {
-          dispose = mountImpeller(canvas, canvas.closest('.story'));
+          dispose = mount(canvas);
         }
       } catch {
         delete figure.dataset.ready;
@@ -36,17 +52,15 @@ export default function Impeller() {
       canvas.removeEventListener('webglcontextlost', fallback);
       dispose?.();
     };
-  }, []);
+  }, [model]);
 
   return (
-    <figure
-      className="assembly"
-      role="img"
-      aria-label="Machined turbine impeller with alternating full and splitter blades"
-    >
+    <figure className="assembly" role="img" aria-label={model.label} data-part={part}>
       <div className="dial" />
       <canvas ref={ref} aria-hidden="true" />
-      <figcaption>Fig. 01 &nbsp; / &nbsp; Turbine impeller</figcaption>
+      <figcaption>
+        Fig. {model.number} &nbsp; / &nbsp; {model.caption}
+      </figcaption>
     </figure>
   );
 }

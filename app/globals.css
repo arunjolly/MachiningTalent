@@ -251,6 +251,18 @@ p {
   content: '';
   background: center/contain no-repeat url(/impeller.webp);
 }
+.assembly[data-part='gearbox']::before {
+  background-image: url(/gearbox.webp);
+}
+.about-story .stage {
+  padding-bottom: 48px;
+}
+.about-story .lead {
+  max-width: 30em;
+}
+.about-story .copy h1 em {
+  white-space: nowrap;
+}
 .assembly[data-ready]::before {
   display: none;
 }
@@ -447,6 +459,19 @@ footer p {
     top: auto;
     max-width: 600px;
     margin: auto;
+  }
+  .about-story .stage {
+    padding-bottom: 32px;
+    gap: 16px;
+  }
+  .about-story .assembly {
+    width: 100%;
+    right: auto;
+    justify-self: center;
+  }
+  .about-story figcaption {
+    right: 0;
+    bottom: -8px;
   }
   figcaption {
     font-size: 8px;
