@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { linkedin } from '@/components/site';
 
 const STORAGE_KEY = 'machining_talent_repository_v1';
 
@@ -25,6 +26,7 @@ const initialForm = {
 };
 
 export default function CandidatesPage() {
+  const resumeInput = useRef(null);
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState('idle');
   const [resumeFile, setResumeFile] = useState(null);
@@ -63,7 +65,9 @@ export default function CandidatesPage() {
         // Keep file size bounded to reduce localStorage overflow risk.
         if (resumeFile.size > 2 * 1024 * 1024) {
           setStatus('error');
-          setErrorMessage('Resume file is too large (max 2MB). Please upload a smaller file or use Resume URL.');
+          setErrorMessage(
+            'Resume file is too large (max 2MB). Please upload a smaller file or use Resume URL.',
+          );
           return;
         }
         resumeData = await fileToDataUrl(resumeFile);
@@ -94,6 +98,7 @@ export default function CandidatesPage() {
       };
 
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify([newProfile, ...safeExisting]));
+      resumeInput.current.value = '';
       setForm(initialForm);
       setResumeFile(null);
       setStatus('success');
@@ -105,37 +110,69 @@ export default function CandidatesPage() {
   }
 
   return (
-    <section className="section-wrap">
-      <p className="kicker">For Candidates</p>
-      <h1 className="mt-4 font-[var(--font-space)] text-3xl font-bold text-white sm:text-4xl md:text-5xl">Apply</h1>
-      <p className="mt-4 max-w-3xl text-base text-slate-300 sm:text-lg">
-        Submit your details and we will review your background for matching roles.
-      </p>
-
-      <div className="mt-8 panel p-5 sm:p-6 md:p-8">
+    <section className="wrap split intro application">
+      <div>
+        <p className="key">For candidates</p>
+        <h1>
+          Apply for your <em>next role.</em>
+        </h1>
+        <p>
+          Prepare your profile and attach a resume or paste a link. This form saves a draft on this device
+          only. To apply, send your resume to Arun on LinkedIn.
+        </p>
+        <a className="inline-link" href={linkedin} target="_blank" rel="noopener noreferrer">
+          Contact Arun on LinkedIn &#8599;
+        </a>
+      </div>
+      <div>
         <form onSubmit={onSubmit} className="grid gap-4 md:grid-cols-2">
           <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">Name</span>
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">
+              Name
+            </span>
             <input name="name" value={form.name} onChange={onChange} required className="input" />
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">Email</span>
-            <input name="email" type="email" value={form.email} onChange={onChange} required className="input" />
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">
+              Email
+            </span>
+            <input
+              name="email"
+              type="email"
+              value={form.email}
+              onChange={onChange}
+              required
+              className="input"
+            />
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">Telephone Number</span>
-            <input name="phone" value={form.phone} onChange={onChange} required className="input" />
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">
+              Telephone Number
+            </span>
+            <input
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              value={form.phone}
+              onChange={onChange}
+              required
+              className="input"
+            />
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">Location</span>
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">
+              Location
+            </span>
             <input name="location" value={form.location} onChange={onChange} required className="input" />
           </label>
 
           <label className="block md:col-span-2">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">Type of Role</span>
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">
+              Type of Role
+            </span>
             <select name="role" value={form.role} onChange={onChange} required className="input">
               <option value="">Select a role</option>
               {roleOptions.map((role) => (
@@ -147,8 +184,11 @@ export default function CandidatesPage() {
           </label>
 
           <label className="block md:col-span-2">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">Resume Upload</span>
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">
+              Resume Upload
+            </span>
             <input
+              ref={resumeInput}
               type="file"
               accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
               onChange={(event) => setResumeFile(event.target.files?.[0] || null)}
@@ -158,18 +198,22 @@ export default function CandidatesPage() {
           </label>
 
           <label className="block md:col-span-2">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">Resume URL (optional)</span>
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">
+              Resume URL (optional)
+            </span>
             <input
               name="resumeLink"
               value={form.resumeLink}
               onChange={onChange}
-              placeholder="Google Drive / Dropbox / LinkedIn / personal site"
+              placeholder="https://drive.google.com/..."
               className="input"
             />
           </label>
 
           <label className="block md:col-span-2">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">LinkedIn URL (optional)</span>
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">
+              LinkedIn URL (optional)
+            </span>
             <input
               name="linkedinUrl"
               value={form.linkedinUrl}
@@ -180,20 +224,26 @@ export default function CandidatesPage() {
           </label>
 
           <div className="md:col-span-2">
-            <button type="submit" className="inline-flex w-full items-center justify-center rounded-full bg-spark-500 px-6 py-3 text-sm font-bold text-white hover:bg-spark-600 sm:w-auto">
-              Submit Application
+            <button type="submit" className="primary">
+              Save draft on this device
             </button>
           </div>
         </form>
 
         {status === 'success' ? (
-          <p className="mt-4 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
-            Application received. Thank you.
+          <p
+            role="status"
+            className="mt-4 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200"
+          >
+            Saved locally. Send your resume to Arun on LinkedIn to complete your application.
           </p>
         ) : null}
 
         {status === 'error' ? (
-          <p className="mt-4 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+          <p
+            role="alert"
+            className="mt-4 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200"
+          >
             {errorMessage || 'Something went wrong saving your application. Please try again.'}
           </p>
         ) : null}

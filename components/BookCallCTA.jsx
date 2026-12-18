@@ -1,22 +1,44 @@
-export default function BookCallCTA({ title = 'Need CNC talent fast?', subtitle = 'Book a 20-minute call and we will map your hiring plan.' }) {
+import { calendar, linkedin } from './site';
+
+export function BookingLink() {
   return (
-    <section className="section-wrap pt-0">
-      <div className="panel overflow-hidden border-cyan-400/30 bg-gradient-to-r from-cyan-500/20 via-steel-800 to-spark-500/20 p-5 shadow-glow sm:p-6 md:p-10">
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h3 className="text-xl font-bold text-white sm:text-2xl md:text-3xl">{title}</h3>
-            <p className="mt-2 max-w-2xl text-slate-200">{subtitle}</p>
-          </div>
-          <a
-            href="https://calendly.com/arun-jolly/machiningtalent-intro-call"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex w-full items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-steel-900 transition hover:bg-slate-100 sm:w-fit"
-          >
-            Book a Call
+    <a className="primary" href={calendar} target="_blank" rel="noopener noreferrer">
+      Book a call <span aria-hidden="true">&#8599;</span>
+    </a>
+  );
+}
+
+export function Experience() {
+  return (
+    <section className="experience">
+      <div className="wrap split">
+        <div className="years">
+          <strong>20</strong> <em>years</em>
+        </div>
+        <div>
+          <p className="key">Your recruiter</p>
+          <h2>Arun Jolly</h2>
+          <p>
+            I’ve spent 20 years recruiting. When a shop needs a machinist, I want to know who sets up the job,
+            what the first piece has to prove and which decisions the machinist makes on their own. Those
+            details shape the shortlist.
+          </p>
+          <a className="inline-link" href={linkedin} target="_blank" rel="noopener noreferrer">
+            Meet me on LinkedIn <span aria-hidden="true">&#8599;</span>
           </a>
         </div>
       </div>
+    </section>
+  );
+}
+
+export default function BookCallCTA() {
+  return (
+    <section className="wrap call">
+      <h2>
+        Who do you need <em>on your team?</em>
+      </h2>
+      <BookingLink />
     </section>
   );
 }

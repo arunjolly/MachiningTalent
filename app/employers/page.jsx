@@ -1,51 +1,81 @@
-import BookCallCTA from '@/components/BookCallCTA';
+import BookCallCTA, { BookingLink } from '@/components/BookCallCTA';
+import Image from 'next/image';
 
-const painPoints = [
-  'Open reqs delaying spindle uptime',
-  'Too many resumes, too few true machinists',
-  'Missed delivery dates from staffing gaps',
-];
-
-const offerings = [
-  'Direct-hire recruiting for machinists and programmers',
-  'Confidential replacement searches for key leaders',
-  'Contract-to-hire options for urgent production needs',
-  'Compensation benchmarking for precision roles',
-];
+export const metadata = { title: 'Employers' };
 
 export default function EmployersPage() {
   return (
     <>
-      <section className="mx-auto w-full max-w-6xl px-4 pb-4 pt-10 sm:px-6 md:px-8 md:pb-5 md:pt-14">
-        <p className="kicker">For Employers</p>
-        <h1 className="mt-4 font-[var(--font-space)] text-3xl font-bold text-white sm:text-4xl md:text-5xl">Recruiting built for high-precision shops.</h1>
-        <p className="mt-4 max-w-3xl text-base text-slate-300 sm:text-lg">
-          We specialize in placing vetted CNC and other manufacturing talent that can hold tolerance, protect output, and strengthen your floor.
-        </p>
-      </section>
-
-      <section className="mx-auto w-full max-w-6xl px-4 pb-8 pt-0 sm:px-6 md:px-8 md:pb-10">
-        <div className="grid gap-5 md:grid-cols-2">
-          <div className="panel p-5 sm:p-6">
-            <h2 className="text-2xl font-bold text-white">Common challenges</h2>
-            <ul className="mt-4 space-y-3 text-slate-300">
-              {painPoints.map((item) => (
-                <li key={item} className="rounded-lg border border-white/10 bg-white/5 px-4 py-3">{item}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="panel p-5 sm:p-6">
-            <h2 className="text-2xl font-bold text-white">How we help</h2>
-            <ul className="mt-4 space-y-3 text-slate-300">
-              {offerings.map((item) => (
-                <li key={item} className="rounded-lg border border-white/10 bg-white/5 px-4 py-3">{item}</li>
-              ))}
-            </ul>
+      <section className="wrap split intro">
+        <div>
+          <p className="key">For employers</p>
+          <h1>
+            Recruiting for <em>precision shops.</em>
+          </h1>
+          <p>
+            We specialize in placing vetted CNC and other manufacturing talent that can hold tolerance,
+            protect output, and strengthen your floor.
+          </p>
+          <div className="actions">
+            <BookingLink />
           </div>
         </div>
+        <Image
+          src="/cnc-spindle.jpg"
+          width={1000}
+          height={750}
+          alt="CNC end mill cutting a circular pocket"
+          priority
+        />
       </section>
-
-      <BookCallCTA title="Need a critical role filled this quarter?" subtitle="Book a call and get a focused search strategy in under 20 minutes." />
+      <dl className="metrics wrap">
+        <div>
+          <dt>Average time to present candidates</dt>
+          <dd>5 days</dd>
+        </div>
+        <div>
+          <dt>Roles filled</dt>
+          <dd>300+</dd>
+        </div>
+        <div>
+          <dt>Retention at 12 months</dt>
+          <dd>91%</dd>
+        </div>
+      </dl>
+      <section className="wrap columns">
+        <article>
+          <small>01 / Discovery</small>
+          <h3>Define the work</h3>
+          <p>
+            We review the controls, materials and tolerances your team works with, then discuss shifts and
+            compensation.
+          </p>
+        </article>
+        <article>
+          <small>02 / Screening</small>
+          <h3>Check technical depth</h3>
+          <p>
+            We ask candidates to walk through a past job, from setup and tool selection to the checks they
+            made before running production.
+          </p>
+        </article>
+        <article>
+          <small>03 / Placement</small>
+          <h3>Support the hire</h3>
+          <p>We coordinate interviews, help negotiate the offer and check in through the first 90 days.</p>
+        </article>
+      </section>
+      <section className="wrap services">
+        <h2>
+          Ways to <em>work together</em>
+        </h2>
+        <ul>
+          <li>Direct hire and contract-to-hire recruiting</li>
+          <li>Confidential searches for shop leadership</li>
+          <li>Compensation benchmarking for technical roles</li>
+        </ul>
+      </section>
+      <BookCallCTA />
     </>
   );
 }
