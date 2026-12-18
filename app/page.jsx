@@ -6,20 +6,34 @@ const stages = [
   [
     'Plan',
     'Engineering',
-    'Project Engineers',
-    'Machining Estimators',
-    'Machining Planners',
-    'Production Schedulers',
-  ],
-  ['Cut', 'Machining', 'CNC Programmers', 'CNC Machinists', 'CNC Operators', 'Swiss Setup Machinists'],
-  ['Verify', 'Quality', 'CMM Programmers', 'Quality Inspectors', 'AS9100 QMS Managers', 'Quality Engineers'],
-  [
-    'Deliver',
-    'Operations',
-    'Operations Leaders',
-    'Maintenance Technicians',
-    'Logistics Coordinators',
+    'Manufacturing Engineers',
+    'CNC Process Engineers',
+    'Tooling Design Engineers',
     'Automation Engineers',
+  ],
+  [
+    'Cut',
+    'Machining',
+    '5-Axis CNC Programmers',
+    'Mill-Turn Machinists',
+    'Swiss Setup Machinists',
+    'Wire EDM Programmers',
+  ],
+  [
+    'Verify',
+    'Quality',
+    'CMM Programmers',
+    'Senior Quality Inspectors',
+    'Supplier Quality Engineers',
+    'AS9100 QMS Managers',
+  ],
+  [
+    'Lead',
+    'Shop Leadership',
+    'CNC Cell Leads',
+    'Machine Shop Supervisors',
+    'Production Managers',
+    'Plant Managers',
   ],
 ];
 
@@ -56,7 +70,7 @@ export default function HomePage() {
           <section id="roles" className="wrap">
             <p className="key">Roles we recruit for</p>
             <h2>
-              From first print to <em>final inspection.</em>
+              From CNC setup to <em>shop leadership.</em>
             </h2>
             <div className="flow">
               {stages.map(([step, title, ...roles], i) => (

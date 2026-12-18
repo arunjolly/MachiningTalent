@@ -254,13 +254,16 @@ p {
 .assembly[data-part='gearbox']::before {
   background-image: url(/gearbox.webp);
 }
-.about-story .stage {
+.assembly[data-part='chuck']::before {
+  background-image: url(/chuck.webp);
+}
+.stage.intro {
   padding-bottom: 48px;
 }
-.about-story .lead {
+.stage.intro .lead {
   max-width: 30em;
 }
-.about-story .copy h1 em {
+.stage.intro .copy h1 em {
   white-space: nowrap;
 }
 .assembly[data-ready]::before {
@@ -460,16 +463,16 @@ footer p {
     max-width: 600px;
     margin: auto;
   }
-  .about-story .stage {
+  .stage.intro {
     padding-bottom: 32px;
     gap: 16px;
   }
-  .about-story .assembly {
+  .stage.intro .assembly {
     width: 100%;
     right: auto;
     justify-self: center;
   }
-  .about-story figcaption {
+  .stage.intro figcaption {
     right: 0;
     bottom: -8px;
   }

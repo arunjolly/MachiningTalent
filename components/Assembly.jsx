@@ -15,6 +15,12 @@ const models = {
     caption: 'Planetary gearbox',
     number: '02',
   },
+  chuck: {
+    load: () => import('./chuck'),
+    label: 'Three-jaw CNC power chuck with stepped jaws, a hollow draw sleeve and a mounting flange',
+    caption: 'CNC power chuck',
+    number: '03',
+  },
 };
 
 export default function Assembly({ part }) {
